@@ -10,13 +10,13 @@
 </head>
 <body>
 <div id="publicSite">
-<header class="top"><div class="brand">KIAROVA DIGITAL<small>PREMIUM DIGITAL EXPERIENCE</small></div><nav><a href="#produk">Produk</a><a href="#tentang">Tentang</a><button class="btn outline" onclick="openLogin()">Masuk</button><button class="btn" onclick="openRegister()">Daftar Member</button></nav></header>
-<section class="hero"><div><div class="eyebrow">Your digital growth partner</div><h1>Tools cerdas untuk<br><em>karya tanpa batas.</em></h1><p>Temukan tools digital, materi premium, dan produk edukasi yang membantu pekerjaan serta proses belajar menjadi lebih mudah.</p><div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:25px"><button class="btn" onclick="document.getElementById('produk').scrollIntoView({behavior:'smooth'})">Jelajahi Produk</button><button class="btn outline" onclick="openRegister()">Mulai Jadi Member</button></div></div><div class="hero-art"><div class="monogram">K</div></div></section>
+<header class="top"><div class="brand">KIAROVA DIGITAL<small>PREMIUM DIGITAL EXPERIENCE</small></div><nav><a href="#produk">Produk</a><a href="#tentang">Tentang</a><button class="btn outline" onclick="openLogin()">Masuk</button><button class="btn" onclick="openLogin()">Akses Member</button></nav></header>
+<section class="hero"><div><div class="eyebrow">Your digital growth partner</div><h1>Tools cerdas untuk<br><em>karya tanpa batas.</em></h1><p>Temukan tools digital, materi premium, dan produk edukasi yang membantu pekerjaan serta proses belajar menjadi lebih mudah.</p><div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:25px"><button class="btn" onclick="document.getElementById('produk').scrollIntoView({behavior:'smooth'})">Jelajahi Produk</button><button class="btn outline" onclick="openLogin()">Masuk sebagai Member</button></div></div><div class="hero-art"><div class="monogram">K</div></div></section>
 <section class="section" id="produk"><div class="eyebrow">Koleksi pilihan</div><h2>Produk & tools digital</h2><div class="sub">Solusi digital untuk belajar, berkarya, dan mengembangkan bisnis.</div><div class="cards" id="publicProductCards"></div></section>
 <section class="section" id="tentang" style="background:#f4efe5"><div class="eyebrow">Tentang kami</div><h2>Belajar, berkarya, bertumbuh.</h2><p class="sub" style="max-width:680px">Kiarova Digital menghadirkan produk digital dan tools praktis untuk mendukung pendidikan, produktivitas, serta pengembangan bisnis.</p></section>
 <footer class="footer"><div class="brand">KIAROVA DIGITAL<small>PREMIUM DIGITAL EXPERIENCE</small></div><div>© 2026 Kiarova Digital. All rights reserved.</div></footer>
 </div>
-<div id="loginModal" class="modal hidden"><div class="panel"><div class="brand">KIAROVA DIGITAL<small>MEMBER ACCESS</small></div><h2>Selamat datang</h2><p class="sub">Masuk untuk melanjutkan ke ruang digital Anda.</p><form onsubmit="login(event)"><div class="field"><label>Email</label><input id="loginEmail" type="email" placeholder="nama@email.com" required></div><div class="field"><label>Password</label><input id="loginPass" type="password" placeholder="Masukkan password" required></div><button class="btn" style="width:100%;margin-top:8px">Masuk</button></form><p id="loginError" class="hint" style="color:#b34c4c"></p><p class="hint">Belum punya akun? <a href="#" onclick="openRegister();return false" style="color:#987337">Daftar member</a></p><button class="btn outline small" onclick="closeModals()">Tutup</button></div></div>
+<div id="loginModal" class="modal hidden"><div class="panel"><div class="brand">KIAROVA DIGITAL<small>MEMBER ACCESS</small></div><h2>Selamat datang</h2><p class="sub">Masuk untuk melanjutkan ke ruang digital Anda.</p><form onsubmit="login(event)"><div class="field"><label>Email</label><input id="loginEmail" type="email" placeholder="nama@email.com" required></div><div class="field"><label>Password</label><input id="loginPass" type="password" placeholder="Masukkan password" required></div><button class="btn" style="width:100%;margin-top:8px">Masuk</button></form><p id="loginError" class="hint" style="color:#b34c4c"></p><p class="hint">Gunakan akun member bersama yang diberikan admin.</p><button class="btn outline small" onclick="closeModals()">Tutup</button></div></div>
 <div id="registerModal" class="modal hidden"><div class="panel"><div class="brand">KIAROVA DIGITAL<small>CREATE ACCOUNT</small></div><h2>Buat akun member</h2><form onsubmit="register(event)"><div class="field"><label>Nama lengkap</label><input id="regName" required placeholder="Nama Anda"></div><div class="field"><label>Email</label><input id="regEmail" type="email" required placeholder="nama@email.com"></div><div class="field"><label>Password</label><input id="regPass" type="password" minlength="8" required placeholder="Minimal 8 karakter"></div><button class="btn" style="width:100%">Daftar sebagai member</button></form><p id="regError" class="hint" style="color:#b34c4c"></p><p class="hint">Sudah punya akun? <a href="#" onclick="openLogin();return false" style="color:#987337">Masuk</a></p><button class="btn outline small" onclick="closeModals()">Tutup</button></div></div>
 <div id="app" class="app hidden"><aside class="side"><div class="brand">KIAROVA<small>DIGITAL PORTAL</small></div><nav id="sideNav"></nav><button class="btn outline small logout" onclick="logout()">Keluar ↗</button></aside><main class="main"><div class="apphead"><div><div class="eyebrow" id="roleLabel">MEMBER AREA</div><h1 id="pageTitle">Dashboard</h1></div><div class="userpill" id="userPill">Member</div></div><div id="pageContent"></div></main></div>
 <script>
@@ -44,7 +44,8 @@ function productFromRow(p){return {id:p.id,name:p.name,description:p.description
 function showError(id,msg){if($(id))$(id).textContent=msg}
 function setBusy(btn,busy,label){if(!btn)return;btn.disabled=busy;if(busy){btn.dataset.old=btn.textContent;btn.textContent=label||'Memproses...'}else if(btn.dataset.old){btn.textContent=btn.dataset.old;delete btn.dataset.old}}
 function openLogin(){$('registerModal').classList.add('hidden');$('loginModal').classList.remove('hidden');showError('loginError','')}
-function openRegister(){$('loginModal').classList.add('hidden');$('registerModal').classList.remove('hidden');showError('regError','')}
+function openRegister(){openLogin();}
+function oldOpenRegister(){$('loginModal').classList.add('hidden');$('registerModal').classList.remove('hidden');showError('regError','')}
 function closeModals(){$('loginModal').classList.add('hidden');$('registerModal').classList.add('hidden')}
 function friendlyAuthError(e){let m=e?.message||'Terjadi kesalahan.';if(/invalid login credentials/i.test(m))return 'Email atau password tidak sesuai.';if(/email not confirmed/i.test(m))return 'Email belum dikonfirmasi. Periksa kotak masuk email Anda.';if(/already registered/i.test(m))return 'Email sudah terdaftar. Silakan masuk.';return m}
 
@@ -64,7 +65,8 @@ async function login(e){
   }catch(err){showError('loginError',friendlyAuthError(err));}
   finally{setBusy(btn,false)}
 }
-async function register(e){
+async function register(e){ e.preventDefault(); return alert('Pendaftaran dikelola admin.'); }
+async function oldRegister(e){
   e.preventDefault();const btn=e.submitter;setBusy(btn,true,'Mendaftarkan...');
   try{
     const name=$('regName').value.trim(),email=$('regEmail').value.trim().toLowerCase(),password=$('regPass').value;
@@ -79,13 +81,13 @@ async function register(e){
   finally{setBusy(btn,false)}
 }
 async function logout(){
-  await db.auth.signOut();current=null;$('app').classList.add('hidden');$('publicSite').classList.remove('hidden');await renderPublicProducts();
+  await db.auth.signOut({scope:"local"});current=null;$('app').classList.add('hidden');$('publicSite').classList.remove('hidden');await renderPublicProducts();
 }
 async function restoreSession(){
   const {data:{session}}=await db.auth.getSession();
   if(session?.user){
     try{current=await loadProfile(session.user);await showApp()}
-    catch(e){console.error(e);await db.auth.signOut();alert(friendlyAuthError(e))}
+    catch(e){console.error(e);await db.auth.signOut({scope:"local"});alert(friendlyAuthError(e))}
   }
 }
 async function fetchProducts(){
@@ -148,6 +150,12 @@ async function loadMembers(){
   const emailMap={};if(!authError)(authData||[]).forEach(x=>emailMap[x.id]=x.email);
   return (data||[]).map(x=>({...x,email:emailMap[x.id]||'—'}));
 }
+
+function dashboardCatalog(items,admin){return `<div class="box"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h3>Katalog produk digital</h3>${admin?'<button class="btn small" onclick="renderPage(\'products\')">＋ Kelola katalog</button>':''}</div><div class="cards">${items.map((p,i)=>`<article class="product"><div class="symbol">${['✦','＋','◎','◇'][i%4]}</div><h3>${esc(p.name)}</h3><p>${esc(p.description)}</p><div class="price">${esc(p.price)}</div>${p.active?'<span class="tag">Aktif</span>':'<span class="tag gold">Draft</span>'}<div style="margin-top:12px">${p.active&&p.checkoutUrl?`<button class="btn small" onclick="buyProduct('${esc(p.id)}')">Beli Sekarang</button>`:''} ${admin?'<button class="btn outline small" onclick="renderPage(\'products\')">Edit katalog</button>':''}</div></article>`).join('')||'<p class="sub">Belum ada produk.</p>'}</div></div>`}
+async function editMember(id){const name=prompt('Nama member baru', $('mn_'+id).textContent);if(name===null||!name.trim())return;const {error}=await db.rpc('kiarova_manage_member',{p_id:id,p_name:name.trim(),p_active:null});if(error)return alert(error.message);await renderPage('members')}
+async function toggleMember(id,active){if(!confirm(active?'Aktifkan member?':'Nonaktifkan member?'))return;const {error}=await db.rpc('kiarova_manage_member',{p_id:id,p_name:null,p_active:active});if(error)return alert(error.message);await renderPage('members')}
+async function attachMember(e){e.preventDefault();const {error}=await db.rpc('kiarova_attach_member',{p_email:$('memberEmail').value.trim(),p_name:$('memberName').value.trim()});if(error)return alert(error.message);await renderPage('members')}
+
 async function showApp(){
   $('publicSite').classList.add('hidden');$('app').classList.remove('hidden');
   $('roleLabel').textContent=current.role==='admin'?'ADMIN CONTROL CENTER':'MEMBER AREA';
@@ -163,12 +171,14 @@ async function renderPage(p){
   $('sideNav').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.textContent.trim().includes(({dashboard:'Dashboard',members:'Kelola Member',products:'Produk Digital',content:'Materi Premium',orders:'Pesanan',settings:'Pengaturan',myproducts:'Produk Saya',materials:'Materi Premium',transactions:'Transaksi',profile:'Profil Saya'})[p]||'###')));
   let html='';
   if(p==='dashboard'&&admin){
-    let products=[];try{products=await fetchAdminProducts()}catch(e){console.error(e)}
-    html=`<div class="stats"><div class="stat"><span>Total member</span><strong>—</strong></div><div class="stat"><span>Produk aktif</span><strong>${products.filter(x=>x.active).length}</strong></div><div class="stat"><span>Pesanan bulan ini</span><strong>—</strong></div><div class="stat"><span>Perlu verifikasi</span><strong>—</strong></div></div><div class="grid2"><div class="box"><h3>Aktivitas terbaru</h3><p class="sub">Data transaksi akan ditampilkan setelah integrasi checkout dan konfirmasi pembayaran.</p></div><div class="box"><h3>Status sistem</h3><div class="notice">Login dan katalog terhubung ke Supabase. Checkout menggunakan link eksternal Lynk.id.</div></div></div>`;
+    let products=[], memberCount='—';try{products=await fetchAdminProducts()}catch(e){console.error(e)}try{const rows=await loadMembers();memberCount=rows.filter(x=>x.role==='member').length}catch(e){console.error(e)}
+    html=`<div class="stats"><div class="stat"><span>Total akun member</span><strong>${memberCount}</strong></div><div class="stat"><span>Produk aktif</span><strong>${products.filter(x=>x.active).length}</strong></div><div class="stat"><span>Pesanan bulan ini</span><strong>—</strong></div><div class="stat"><span>Perlu verifikasi</span><strong>—</strong></div></div><div class="grid2"><div class="box"><h3>Aktivitas terbaru</h3><p class="sub">Data transaksi akan ditampilkan setelah integrasi checkout dan konfirmasi pembayaran.</p></div><div class="box"><h3>Status sistem</h3><div class="notice">Login dan katalog terhubung ke Supabase. Checkout menggunakan link eksternal Lynk.id.</div></div></div>`;
+    html+=dashboardCatalog(products,true);
   }else if(p==='dashboard'){
     html=`<div class="notice">Selamat datang, ${esc(current.name)}! Anda berhasil masuk ke area member Kiarova Digital.</div><div class="box"><h3>Akses cepat</h3><div class="toolgrid"><div class="tooltile">✦<strong>Produk Saya</strong><span class="sub">Koleksi produk digital</span></div><div class="tooltile">▤<strong>Materi Premium</strong><span class="sub">Materi khusus member</span></div><div class="tooltile">▣<strong>Transaksi</strong><span class="sub">Riwayat pembelian</span></div></div></div>`;
+    try{html+=dashboardCatalog(await fetchProducts(),false)}catch(e){html+='<div class="notice">Katalog gagal dimuat: '+esc(e.message)+'</div>'}
   }else if(p==='members'&&admin){
-    try{const rows=await loadMembers();html=`<div class="box scroll"><h3>Akun pengguna</h3><table class="table"><thead><tr><th>Nama</th><th>Email</th><th>Role</th><th>Status</th></tr></thead><tbody>${rows.map(u=>`<tr><td>${esc(u.display_name||'—')}</td><td>${esc(u.email)}</td><td>${esc(u.role)}</td><td><span class="tag">${u.is_active?'Aktif':'Nonaktif'}</span></td></tr>`).join('')||'<tr><td colspan="4">Belum ada pengguna.</td></tr>'}</tbody></table><p class="hint">Email pengguna ditampilkan jika fungsi admin_member_emails tersedia; selain itu ditandai —.</p></div>`}
+    try{const rows=await loadMembers();html=`<div class="box"><h3>Tambah member (opsional)</h3><p class="sub">Satu akun member bersama dapat digunakan banyak perangkat. Untuk membuat akun baru, buat akun di Supabase Authentication dahulu, lalu hubungkan di sini.</p><a class="btn outline small" href="https://supabase.com/dashboard/project/ppeyjzombfetmkxcswqp/auth/users" target="_blank" rel="noopener noreferrer">Buat akun di Supabase</a><form onsubmit="attachMember(event)"><div class="field"><label>Email akun yang sudah dibuat</label><input id="memberEmail" type="email" required></div><div class="field"><label>Nama member</label><input id="memberName" required maxlength="120"></div><button class="btn">Hubungkan member</button></form></div><div class="box scroll"><h3>Akun pengguna</h3><table class="table"><thead><tr><th>Nama</th><th>Email</th><th>Role</th><th>Status</th><th>Tindakan</th></tr></thead><tbody>${rows.map(u=>`<tr><td id="mn_${esc(u.id)}">${esc(u.display_name||'—')}</td><td>${esc(u.email)}</td><td>${esc(u.role)}</td><td><span class="tag">${u.is_active?'Aktif':'Nonaktif'}</span></td><td>${u.role==='member'?`<button class="btn outline small" onclick="editMember('${esc(u.id)}')">Ubah nama</button> <button class="btn outline small" onclick="toggleMember('${esc(u.id)}',${!u.is_active})">${u.is_active?'Nonaktifkan':'Aktifkan'}</button>`:'Admin dilindungi'}</td></tr>`).join('')}</tbody></table></div>`}
     catch(e){html=`<div class="box"><h3>Daftar member</h3><p class="notice">Tidak dapat memuat profil: ${esc(e.message)}</p></div>`}
   }else if(p==='products'&&admin){
     try{const products=await fetchAdminProducts();html=`<div class="notice">Katalog tersimpan di Supabase. Admin dapat menambah, mengedit, menyembunyikan, dan menghapus produk. Pembelian diarahkan ke link checkout eksternal.</div><div class="box"><h3>＋ Tambah katalog baru</h3><form onsubmit="addProductFromForm(event)"><div class="field"><label>Nama produk *</label><input id="newProductName" required placeholder="Contoh: Smart Kids Nutrition"></div><div class="field"><label>Deskripsi produk</label><input id="newProductDescription" placeholder="Ringkasan manfaat produk"></div><div class="field"><label>Harga (angka, contoh 49000)</label><input id="newProductPrice" inputmode="numeric" placeholder="30000"></div><div class="field"><label>Link checkout HTTPS</label><input id="newProductUrl" type="url" placeholder="https://lynk.id/..."></div><label style="display:flex;gap:8px;align-items:center;font-size:13px"><input id="newProductActive" type="checkbox" checked> Langsung tampilkan di katalog publik</label><button class="btn" style="margin-top:14px" type="submit">＋ Tambahkan produk</button></form></div>${products.map(x=>`<div class="box"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><h3>${esc(x.name)}</h3><button class="btn outline small" onclick="deleteProduct('${esc(x.id)}')">Hapus</button></div><div class="field"><label>Nama produk</label><input id="pn_${esc(x.id)}" value="${esc(x.name)}"></div><div class="field"><label>Deskripsi</label><input id="pd_${esc(x.id)}" value="${esc(x.description)}"></div><div class="field"><label>Harga (angka)</label><input id="pp_${esc(x.id)}" inputmode="numeric" value="${priceNumber(x.price)}"></div><div class="field"><label>Link checkout HTTPS</label><input id="pu_${esc(x.id)}" type="url" value="${esc(x.checkoutUrl)}"></div><label style="display:flex;gap:8px;align-items:center;font-size:13px"><input id="pa_${esc(x.id)}" type="checkbox" ${x.active?'checked':''}> Tampilkan di katalog</label><button class="btn small" style="margin-top:14px" onclick="saveProductFromForm('${esc(x.id)}')">Simpan produk</button></div>`).join('')||'<div class="empty">Belum ada produk. Tambahkan katalog pertama Anda.</div>'}`}
@@ -193,7 +203,7 @@ async function init(){
   const {data:{session}}=await db.auth.getSession();
   if(session?.user){
     try{current=await loadProfile(session.user);await showApp()}
-    catch(e){console.error(e);await db.auth.signOut()}
+    catch(e){console.error(e);await db.auth.signOut({scope:"local"})}
   }
   db.auth.onAuthStateChange(async(event,session)=>{
     if(event==='SIGNED_OUT'){current=null;$('app').classList.add('hidden');$('publicSite').classList.remove('hidden')}
