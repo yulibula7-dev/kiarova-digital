@@ -16,7 +16,7 @@
 <section class="section" id="tentang" style="background:#f4efe5"><div class="eyebrow">Tentang kami</div><h2>Belajar, berkarya, bertumbuh.</h2><p class="sub" style="max-width:680px">Kiarova Digital menghadirkan produk digital dan tools praktis untuk mendukung pendidikan, produktivitas, serta pengembangan bisnis.</p></section>
 <footer class="footer"><div class="brand">KIAROVA DIGITAL<small>PREMIUM DIGITAL EXPERIENCE</small></div><div>© 2026 Kiarova Digital. All rights reserved.</div></footer>
 </div>
-<div id="loginModal" class="modal hidden"><div class="panel"><div class="brand">KIAROVA DIGITAL<small>MEMBER ACCESS</small></div><h2>Selamat datang</h2><p class="sub">Masuk untuk melanjutkan ke ruang digital Anda.</p><form onsubmit="login(event)"><div class="field"><label>Email</label><input id="loginEmail" type="email" placeholder="nama@email.com" required></div><div class="field"><label>Password</label><input id="loginPass" type="password" placeholder="Masukkan password" required></div><button class="btn" style="width:100%;margin-top:8px">Masuk</button></form><p id="loginError" class="hint" style="color:#b34c4c"></p><p class="hint">Gunakan akun member bersama yang diberikan admin.</p><button class="btn outline small" onclick="closeModals()">Tutup</button></div></div>
+<div id="loginModal" class="modal hidden"><div class="panel"><div class="brand">KIAROVA DIGITAL<small>MEMBER ACCESS</small></div><h2>Selamat datang</h2><p class="sub">Masuk untuk melanjutkan ke ruang digital Anda.</p><form onsubmit="login(event)"><div class="field"><label>Nama login / Email Admin</label><input id="loginEmail" type="text" autocomplete="username" autocapitalize="none" placeholder="kiarovapatner" required></div><div class="field"><label>Password</label><input id="loginPass" type="password" placeholder="Masukkan password" required></div><button class="btn" style="width:100%;margin-top:8px">Masuk</button></form><p id="loginError" class="hint" style="color:#b34c4c"></p><p class="hint">Member: gunakan nama login kiarovapatner. Admin: gunakan email seperti biasa.</p><button class="btn outline small" onclick="closeModals()">Tutup</button></div></div>
 <div id="registerModal" class="modal hidden"><div class="panel"><div class="brand">KIAROVA DIGITAL<small>CREATE ACCOUNT</small></div><h2>Buat akun member</h2><form onsubmit="register(event)"><div class="field"><label>Nama lengkap</label><input id="regName" required placeholder="Nama Anda"></div><div class="field"><label>Email</label><input id="regEmail" type="email" required placeholder="nama@email.com"></div><div class="field"><label>Password</label><input id="regPass" type="password" minlength="8" required placeholder="Minimal 8 karakter"></div><button class="btn" style="width:100%">Daftar sebagai member</button></form><p id="regError" class="hint" style="color:#b34c4c"></p><p class="hint">Sudah punya akun? <a href="#" onclick="openLogin();return false" style="color:#987337">Masuk</a></p><button class="btn outline small" onclick="closeModals()">Tutup</button></div></div>
 <div id="app" class="app hidden"><aside class="side"><div class="brand">KIAROVA<small>DIGITAL PORTAL</small></div><nav id="sideNav"></nav><button class="btn outline small logout" onclick="logout()">Keluar ↗</button></aside><main class="main"><div class="apphead"><div><div class="eyebrow" id="roleLabel">MEMBER AREA</div><h1 id="pageTitle">Dashboard</h1></div><div class="userpill" id="userPill">Member</div></div><div id="pageContent"></div></main></div>
 <script>
@@ -47,7 +47,7 @@ function openLogin(){$('registerModal').classList.add('hidden');$('loginModal').
 function openRegister(){openLogin();}
 function oldOpenRegister(){$('loginModal').classList.add('hidden');$('registerModal').classList.remove('hidden');showError('regError','')}
 function closeModals(){$('loginModal').classList.add('hidden');$('registerModal').classList.add('hidden')}
-function friendlyAuthError(e){let m=e?.message||'Terjadi kesalahan.';if(/invalid login credentials/i.test(m))return 'Email atau password tidak sesuai.';if(/email not confirmed/i.test(m))return 'Email belum dikonfirmasi. Periksa kotak masuk email Anda.';if(/already registered/i.test(m))return 'Email sudah terdaftar. Silakan masuk.';return m}
+function friendlyAuthError(e){let m=e?.message||'Terjadi kesalahan.';if(/invalid login credentials/i.test(m))return 'Nama login atau password tidak sesuai.';if(/email not confirmed/i.test(m))return 'Email belum dikonfirmasi. Periksa kotak masuk email Anda.';if(/already registered/i.test(m))return 'Email sudah terdaftar. Silakan masuk.';return m}
 
 async function loadProfile(user){
   const {data,error}=await db.from('profiles').select('id,display_name,role,is_active').eq('id',user.id).maybeSingle();
@@ -59,7 +59,9 @@ async function loadProfile(user){
 async function login(e){
   e.preventDefault();const btn=e.submitter;setBusy(btn,true,'Memeriksa...');
   try{
-    const email=$('loginEmail').value.trim().toLowerCase(),password=$('loginPass').value;
+    const loginName=$('loginEmail').value.trim().toLowerCase(),password=$('loginPass').value;
+    const email=loginName==='kiarovapatner'?'yulibula7+kiarovapatner@gmail.com':loginName;
+    if(!email.includes('@'))throw new Error('Nama login tidak dikenal.');
     const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;
     current=await loadProfile(data.user);closeModals();await showApp();
   }catch(err){showError('loginError',friendlyAuthError(err));}
@@ -190,7 +192,7 @@ async function renderPage(p){
   }else if(['orders','transactions'].includes(p)){
     html=`<div class="box"><h3>${admin?'Daftar pesanan':'Riwayat transaksi'}</h3><div class="empty">Belum ada data pesanan yang diintegrasikan.</div></div>`;
   }else if(p==='profile'){
-    html=`<div class="box" style="max-width:600px"><h3>Informasi akun</h3><div class="field"><label>Nama</label><input value="${esc(current.name)}" disabled></div><div class="field"><label>Email</label><input value="${esc(current.email)}" disabled></div><div class="field"><label>Role</label><input value="Member" disabled></div></div>`;
+    html=`<div class="box" style="max-width:600px"><h3>Informasi akun</h3><div class="field"><label>Nama</label><input value="${esc(current.name)}" disabled></div><div class="field"><label>Nama login</label><input value="${esc(current.email==='yulibula7+kiarovapatner@gmail.com'?'kiarovapatner':current.email)}" disabled></div><div class="field"><label>Role</label><input value="Member" disabled></div></div>`;
   }else if(p==='settings'){
     html=`<div class="box"><h3>Pengaturan website</h3><p class="sub">Katalog dan autentikasi menggunakan Supabase. Pembayaran menggunakan checkout eksternal.</p></div>`;
   }else{
